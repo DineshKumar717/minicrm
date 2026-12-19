@@ -12,14 +12,24 @@ const taskRoutes = require('./routes/taskRoutes');
 
 const app = express();
 
+const allowedOrigins = [
+  'https://minicrm-task.netlify.app',
+  'http://localhost:5173',
+  process.env.CLIENT_URL,
+].filter(Boolean);
+
 app.use(cors({
-  origin: 'https://minicrm-task.netlify.app',
+  origin: allowedOrigins,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true
 }));
 
 app.use(express.json());
+
+app.get('/', (req, res) => {
+  res.json({ status: 'ok', message: 'MiniCRM API is running' });
+});
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);

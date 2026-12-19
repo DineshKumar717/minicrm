@@ -27,6 +27,11 @@ import { useAuth } from '../context/useAuth';
 
 const emptyForm = { title: '', lead: '', assignedTo: '', dueDate: '' };
 const PAGE_SIZE = 10;
+const selectMenuProps = {
+  anchorOrigin: { vertical: 'bottom', horizontal: 'left' },
+  transformOrigin: { vertical: 'top', horizontal: 'left' },
+  slotProps: { paper: { sx: { maxHeight: 220, mt: 0.5 } } },
+};
 
 export default function Tasks() {
   const { user } = useAuth();
@@ -205,7 +210,9 @@ export default function Tasks() {
         TransitionProps={{ timeout: 0 }}
       >
         <DialogTitle>Add Task</DialogTitle>
-        <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: 2, pb: 1 }}>
+        <DialogContent
+          sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: '16px !important', pb: 1 }}
+        >
           {error && <Alert severity="error">{error}</Alert>}
           <TextField
             label="Title"
@@ -217,6 +224,7 @@ export default function Tasks() {
             select
             value={form.lead}
             onChange={(e) => setForm({ ...form, lead: e.target.value })}
+            slotProps={{ select: { MenuProps: selectMenuProps } }}
           >
             {leads.map((l) => (
               <MenuItem key={l._id} value={l._id}>
@@ -229,6 +237,7 @@ export default function Tasks() {
             select
             value={form.assignedTo}
             onChange={(e) => setForm({ ...form, assignedTo: e.target.value })}
+            slotProps={{ select: { MenuProps: selectMenuProps } }}
           >
             {users.map((u) => (
               <MenuItem key={u._id} value={u._id}>
@@ -237,9 +246,11 @@ export default function Tasks() {
             ))}
           </TextField>
           <TextField
+            label="Due Date"
             type="date"
             value={form.dueDate}
             onChange={(e) => setForm({ ...form, dueDate: e.target.value })}
+            slotProps={{ inputLabel: { shrink: true } }}
           />
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>

@@ -46,6 +46,12 @@ const emptyForm = {
   company: '',
 };
 
+const selectMenuProps = {
+  anchorOrigin: { vertical: 'bottom', horizontal: 'left' },
+  transformOrigin: { vertical: 'top', horizontal: 'left' },
+  slotProps: { paper: { sx: { maxHeight: 220, mt: 0.5 } } },
+};
+
 export default function Leads() {
   const { user } = useAuth();
   const isAdmin = user?.role === 'admin';
@@ -281,7 +287,9 @@ export default function Leads() {
         TransitionProps={{ timeout: 0 }}
       >
         <DialogTitle>{editingId ? 'Edit Lead' : 'Add Lead'}</DialogTitle>
-        <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: 2, pb: 1 }}>
+        <DialogContent
+          sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: '16px !important', pb: 1 }}
+        >
           {error && <Alert severity="error">{error}</Alert>}
           <TextField
             label="Name"
@@ -303,6 +311,7 @@ export default function Leads() {
             select
             value={form.status}
             onChange={(e) => setForm({ ...form, status: e.target.value })}
+            slotProps={{ select: { MenuProps: selectMenuProps } }}
           >
             {statuses.map((s) => (
               <MenuItem key={s} value={s}>
@@ -315,6 +324,7 @@ export default function Leads() {
             select
             value={form.assignedTo}
             onChange={(e) => setForm({ ...form, assignedTo: e.target.value })}
+            slotProps={{ select: { MenuProps: selectMenuProps } }}
           >
             {users.map((u) => (
               <MenuItem key={u._id} value={u._id}>
@@ -327,6 +337,7 @@ export default function Leads() {
             select
             value={form.company}
             onChange={(e) => setForm({ ...form, company: e.target.value })}
+            slotProps={{ select: { MenuProps: selectMenuProps } }}
           >
             {companies.map((c) => (
               <MenuItem key={c._id} value={c._id}>

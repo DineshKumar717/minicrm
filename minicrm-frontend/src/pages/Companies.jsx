@@ -176,7 +176,9 @@ export default function Companies() {
         TransitionProps={{ timeout: 0 }}
       >
         <DialogTitle>Add Company</DialogTitle>
-        <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: 2, pb: 1 }}>
+        <DialogContent
+          sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: '16px !important', pb: 1 }}
+        >
           {error && <Alert severity="error">{error}</Alert>}
           <TextField
             label="Company Name"

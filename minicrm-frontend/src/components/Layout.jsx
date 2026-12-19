@@ -24,8 +24,8 @@ const drawerWidth = 220;
 
 const navItems = [
   { label: 'Dashboard', path: '/', icon: <DashboardIcon /> },
-  { label: 'Leads', path: '/leads', icon: <PeopleIcon /> },
   { label: 'Companies', path: '/companies', icon: <BusinessIcon /> },
+  { label: 'Leads', path: '/leads', icon: <PeopleIcon /> },
   { label: 'Tasks', path: '/tasks', icon: <AssignmentIcon /> },
 ];
 
